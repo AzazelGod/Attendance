@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-
 class Validator {
-
-  static void showError(BuildContext context, String message) {
-    final snackBar = SnackBar(
-      content: Text(message),
-      backgroundColor: Colors.red,
-    );
-
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
   static String? validateEmail(String email) {
     if (email.isEmpty) {
       return "Email не может быть пустым";
@@ -30,7 +19,8 @@ class Validator {
       return "Пароль должен содержать не менее 8 символов";
     }
     // Password regex pattern: at least one digit, one letter, and one special character
-    final passwordRegExp = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]+$');
+    final passwordRegExp =
+        RegExp(r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]+$');
     if (!passwordRegExp.hasMatch(password)) {
       return "Пароль должен содержать буквы, цифры и специальные символы";
     }
@@ -38,7 +28,8 @@ class Validator {
   }
 
   // Фамилия / имя / отчество: только русские буквы, допускается дефис (Петров-Водкин)
-  static String? validateRussianName(String value, String field, {bool required = true}) {
+  static String? validateRussianName(String value, String field,
+      {bool required = true}) {
     final v = value.trim();
     if (v.isEmpty) {
       return required ? '$field не может быть пустым' : null;
